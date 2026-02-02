@@ -1,0 +1,9 @@
+CREATE TABLE columns (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    board_id BIGINT NOT NULL,
+    name VARCHAR(80) NOT NULL,
+    type ENUM('INICIAL', 'PENDENTE', 'FINAL', 'CANCELAMENTO') NOT NULL,
+    order_index INT NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_column_board FOREIGN KEY (board_id) REFERENCES boards(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
